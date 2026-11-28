@@ -142,10 +142,6 @@ footer a{color:rgba(30,26,60,.9)}
   .col+.col{box-shadow:inset 0 1px 0 var(--line)}
   .cap{bottom:7vh}
 }
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  .reveal{opacity:1;transform:none}
-}
 </style>
 </head>
 <body>
@@ -278,7 +274,7 @@ const $ = id => document.getElementById(id);
 const clamp = (x,a=0,b=1) => Math.min(b,Math.max(a,x));
 const sstep = (a,b,x) => { const t = clamp((x-a)/(b-a)); return t*t*(3-2*t); };
 const lerp = (a,b,t) => a+(b-a)*t;
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce = false; // animations always on, even when Windows animation effects are off
 const root = document.documentElement;
 
 /* ---------------- island ---------------- */
