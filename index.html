@@ -29,6 +29,9 @@ a{color:inherit}
 .btn.ghost{min-height:40px;padding:0 18px;font-size:15px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px var(--line);backdrop-filter:blur(10px)}
 .btn.ghost:hover{background:rgba(255,255,255,.16)}
 .btn svg{width:18px;height:18px}
+.ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.btn.pro{color:var(--ink);background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);backdrop-filter:blur(10px)}
+.btn.pro:hover{transform:translateY(-2px);background:rgba(255,255,255,.16)}
 .shadow{text-shadow:0 1px 2px rgba(5,10,31,.25),0 2px 30px rgba(5,10,31,.6)}
 /* hero */
 .hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:120px 20px 22vh;position:relative}
@@ -150,6 +153,7 @@ footer a{color:rgba(30,26,60,.9)}
   .cols{grid-template-columns:minmax(0,1fr)}
   .col+.col{box-shadow:inset 0 1px 0 var(--line)}
   .cap{bottom:7vh}
+  .ctas .btn{width:100%;max-width:320px}
 }
 </style>
 </head>
@@ -234,8 +238,11 @@ footer a{color:rgba(30,26,60,.9)}
       <h1 class="reveal shadow">Your screen has<br>an island now.</h1>
       <p class="lede reveal d2 shadow">Orbis lives at the top of Windows. It shows what's playing, keeps your files on a shelf, watches your PC's temperature, answers questions with AI, and records your screen.</p>
       <div class="reveal d3">
-        <a class="btn solid dl" href="https://github.com/BohdanKrakoviatskyi/Orbis-releases/releases/download/v0.2.0/Orbis_0.2.0_x64-setup.exe"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>Download for Windows</a>
-        <p class="note" id="dlnote">Free · v0.2.0 · 2.7 MB installer</p>
+        <div class="ctas">
+          <a class="btn solid" href="https://github.com/BohdanKrakoviatskyi/Orbis-releases/releases/latest"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>Скачать бесплатно</a>
+          <a class="btn pro" href="https://buy.polar.sh/polar_cl_psedtGzljIh5s85JZmuVJIua71N9fvamIh5Kl3m5Tld">Купить Pro — $5</a>
+        </div>
+        <p class="note">Windows 10/11 · 2,7 МБ · Ключ Pro придёт на почту в течение 24 часов</p>
       </div>
     </div>
   </section>
@@ -311,7 +318,7 @@ fetch('https://api.github.com/repos/BohdanKrakoviatskyi/Orbis-releases/releases/
     if (!a) return;
     document.querySelectorAll('a.dl').forEach(l => l.href = a.browser_download_url);
     const v = String(rel.tag_name || '').replace(/[^0-9a-zA-Z.\-]/g, '');
-    $('dlnote').textContent = 'Free · ' + v + ' · ' + (a.size/1048576).toFixed(1) + ' MB installer';
+    const dn = $('dlnote'); if (dn) dn.textContent = 'Free · ' + v + ' · ' + (a.size/1048576).toFixed(1) + ' MB installer';
   }).catch(() => {});
 
 /* ---------------- island ---------------- */
